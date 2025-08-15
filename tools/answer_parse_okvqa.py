@@ -5,8 +5,32 @@ import yaml
 from tqdm import tqdm
 sys.path.append(os.getcwd())
 
-from param import args
+# from param import args
 import utils.utils as utils
+
+
+import argparse
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dataset', type=str, default='OKVQA',
+                        choices=['OKVQA', 'FVQA'])
+    parser.add_argument('--cfg', type=str, default='./cfgs/ok-vqa.yaml',
+                        help='configuration yaml file')
+    parser.add_argument('--loss-fn', type=str, default='Plain',
+                        help='chosen loss function')
+    parser.add_argument('--name', type=str, default='unifer.pth',
+                        help='saved model name')
+    parser.add_argument('--batch-size', type=int, default=16,
+                        help='training batch size')
+    parser.add_argument('--resume', action='store_true',
+                        help='whether resume from checkpoint')
+    parser.add_argument('--test-only', action='store_true',
+                        help='evaluate on the test set one time')
+    parser.add_argument("--gpu", type=str, default='0',
+                        help='gpu card ID, split by comma')
+    return parser.parse_args()
 
 
 def get_score(occurences: int):
@@ -91,19 +115,21 @@ def compute_target(ans_dset, ans2label, name, cache_root):
 
 
 if __name__ == '__main__':
+    args = parse_args()
     with open(args.cfg) as stream:
         config = yaml.safe_load(stream)
-    with open(utils.path_for(config, train=True, answer=True), 'r') as fd:
-        train_answers = json.load(fd)['annotations']
+    # with open(utils.path_for(config, train=True, answer=True), 'r') as fd:
+    #     train_answers = json.load(fd)['annotations']
     with open(utils.path_for(config, val=True, answer=True), 'r') as fd:
         val_answers = json.load(fd)['annotations']
    
-    answers = train_answers + val_answers
+    # answers = train_answers + val_answers
+    answers = val_answers
     print("filtering answers less than minimum occurrence...")
     occurence = filter_answers(answers, config['run']['min_occurance'])
     print("create answers to integer labels...")
     ans2label = create_ans2label(occurence, config['path']['cache'])
 
     print("converting target for train and val answers...")
-    compute_target(train_answers, ans2label, 'train', config['path']['cache'])
+    # compute_target(train_answers, ans2label, 'train', config['path']['cache'])
     compute_target(val_answers, ans2label, 'val', config['path']['cache'])

@@ -1,1 +1,6 @@
 scripts/
+extra_utitlity_scienceqa/scienceqa_results.json
+data/img_ids/*
+temp/
+extra_utitlity_scienceqa/
+**/__pycache__/

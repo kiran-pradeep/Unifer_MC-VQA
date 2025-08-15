@@ -26,7 +26,9 @@ def _create_entry(config, split, question, answer):
         'question_id': question['question_id'],
         'img_id': question['image_id'],
         'img_path': img_path,
-        'answer': answer
+        'answer': answer,
+        'answer_idx': question['answer_idx'],
+        'choices': question['choices']
         }
     return entry
 
@@ -45,7 +47,9 @@ class BaseDataset(Dataset):
         with open(os.path.join(
                 config['path']['cache'], 'label2ans.json'), 'r') as fd:
             self.label2ans = json.load(fd)
-        self.num_ans_candidates = len(self.ans2label)
+        # self.num_ans_candidates = len(self.ans2label)
+        self.num_ans_candidates = 4
+
 
         # for question tokenizer and image extractor
         self.max_q_len = config['train']['q_max_len']
@@ -95,8 +99,10 @@ class BaseDataset(Dataset):
         scores = torch.tensor(answer['scores'], dtype=torch.float32)
         target = torch.zeros(self.num_ans_candidates)
 
-        if labels is not None:
-            target.scatter_(0, labels, scores)
+        target[entry['answer_idx']] = 1.0
+
+        # if labels is not None:
+        #     target.scatter_(0, labels, scores)
         input_dict = {
             'img': {
                 'id': img_id,

@@ -1,14 +1,14 @@
 path:
-  raw: '/temp/vqa-data/OK-VQA/'
-  cache: '/temp/vqa-data/OK-VQA/cache'
-  img: '/temp/mscoco/' # raw image path
+  raw: './temp/vqa-data/OK-VQA/'
+  cache: './temp/vqa-data/OK-VQA/cache'
+  img: './temp/mscoco/' # raw image path
   img_ids: './data/img_ids/' # mscoco image id
   feat_ids: './data/img_ids/trainval36_imgid2idx.json' # image id to feature matrix index
-  img_feat: '/temp/vqa-data/mscoco_imgfeat/trainval36.h5'
-  rcnn: '/temp/vqa-data/mscoco_imgfeat/' # the downloaded tsv path
-  kb: '/temp/kb-data/conceptnet-assertions-5.7.0.csv.gz' # raw downloaded knowledge 
-  knowledge: '/temp/kb-data/knowledge.json'
-  knowledge_embed: '/temp/kb-data/knowledge_embed.pt' # pre-trained embedding 
+  img_feat: './temp/vqa-data/mscoco_imgfeat/trainval36.h5'
+  rcnn: './temp/vqa-data/mscoco_imgfeat/' # the downloaded tsv path
+  kb: './temp/kb-data/conceptnet-assertions-5.7.0.csv.gz' # raw downloaded knowledge 
+  knowledge: './temp/kb-data/knowledge.json'
+  knowledge_embed: './temp/kb-data/knowledge_embed.pt' # pre-trained embedding 
 
 run:
   seed: 1111
